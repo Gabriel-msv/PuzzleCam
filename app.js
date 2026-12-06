@@ -151,7 +151,7 @@ function downloadPhotoStrip() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `puzzlecam_tira_${Date.now()}.png`;
+    link.download = `puzzlecam_faixa_de_fotos_${Date.now()}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -170,7 +170,7 @@ function resetEverything() {
   hideStripComplete();
   updateStripDownloadAvailability();
   resetPuzzleOnly();
-  statusText.textContent = "tudo reiniciado";
+  statusText.textContent = "Tudo reiniciado";
 }
 
 function renderGalleryThumb(snapshotCanvas, index) {
@@ -419,7 +419,7 @@ function drawCountdownOverlay(box) {
   ctx.fillText(String(n), cx, cy);
   ctx.restore();
 
-  statusText.textContent = `capturando em ${n}…`;
+  statusText.textContent = `Capturando em ${n}…`;
 }
 
 function gaussianNoise(std) {
@@ -971,7 +971,7 @@ function finishShatter() {
   shatter.fragments = [];
   if (shatter.pendingCanvas) {
     addToGallery(shatter.pendingCanvas);
-    statusText.textContent = "salvo na tira!";
+    statusText.textContent = "Foto adicionada à galeria!";
     shatter.pendingCanvas = null;
   }
   resetPuzzleOnly();
@@ -979,7 +979,7 @@ function finishShatter() {
 
 function handleFistReset() {
   if (appState !== "puzzle") {
-    statusText.textContent = "reiniciado (punho)";
+    statusText.textContent = "Quebra-cabeça reiniciado.";
     resetPuzzleOnly();
     return;
   }
@@ -991,7 +991,7 @@ function handleFistReset() {
     shatter.pendingCanvas = puzzle.fullPhotoboothCanvas;
     startShatter(puzzle.fullPhotoboothCanvas, puzzle.boardBox);
   } else {
-    statusText.textContent = "reiniciado (punho)";
+    statusText.textContent = "Quebra-cabeça reiniciado.";
     resetPuzzleOnly();
   }
 }
@@ -1002,7 +1002,7 @@ let fistHoldCounter = 0;
 function processResults(result) {
   if (appState === "shattering") {
     updateAndDrawShatter();
-    statusText.textContent = "salvando…";
+    statusText.textContent = "Salvando foto…";
     return;
   }
 
@@ -1025,8 +1025,8 @@ function processResults(result) {
         drawLiveFrameOverlay(lastSeenFrame.box);
       }
       statusText.textContent = isStripFull()
-        ? "tira completa — baixe ou reinicie"
-        : "procurando mãos…";
+        ? "Galeria completa — baixe as fotos ou reinicie."
+        : "Procurando mãos…";
       return;
     }
 
@@ -1040,8 +1040,8 @@ function processResults(result) {
       updateProgressBadge();
       drawBoardAndPieces();
       statusText.textContent = puzzle.solved
-        ? "quebra-cabeça concluído! feche o punho para salvar"
-        : "monte o quebra-cabeça com o gesto de pinça";
+        ? "Quebra-cabeça concluído! Feche o punho para salvar."
+        : "Monte o quebra-cabeça usando o gesto de pinça.";
       return;
     }
 
@@ -1065,7 +1065,7 @@ function processResults(result) {
 
   if (appState === "tracking") {
     if (isStripFull()) {
-      statusText.textContent = "tira completa — baixe ou reinicie";
+      statusText.textContent = "Galeria completa — baixe as fotos ou reinicie.";
       return;
     }
     if (handsLandmarks.length === 2) {
@@ -1088,7 +1088,7 @@ function processResults(result) {
           freezeGate.since = performance.now();
         }
         statusDot.className = "status-dot armed";
-        statusText.textContent = "mantenha a pinça…";
+        statusText.textContent = "Mantenha o gesto de pinça…";
 
         if (performance.now() - freezeGate.since > FREEZE_HOLD_MS) {
           freezeGate.holding = false;
@@ -1096,7 +1096,7 @@ function processResults(result) {
         }
       } else {
         freezeGate.holding = false;
-        statusText.textContent = "rastreando mãos";
+        statusText.textContent = "Detectando mãos";
       }
     } else {
       freezeGate.holding = false;
@@ -1104,9 +1104,9 @@ function processResults(result) {
       if (lastSeenFrame.box && sinceLastSeen < FRAME_GRACE_MS) {
         applyBWInsideBox(lastSeenFrame.box);
         drawLiveFrameOverlay(lastSeenFrame.box);
-        statusText.textContent = "rastreando mãos";
+        statusText.textContent = "Detectando mãos";
       } else {
-        statusText.textContent = "rastreando mãos";
+        statusText.textContent = "Detectando mãos";
       }
     }
     return;
@@ -1141,9 +1141,9 @@ function processResults(result) {
 
     statusText.textContent = puzzle.solved
       ? (fistHoldCounter > 0
-          ? `salvando… mantenha o punho fechado (${fistHoldCounter}/${FIST_HOLD_FRAMES})`
-          : "quebra-cabeça concluído! feche o punho para salvar")
-      : "monte o quebra-cabeça com o gesto de pinça";
+          ? `Salvando foto… mantenha o punho fechado (${fistHoldCounter}/${FIST_HOLD_FRAMES})`
+          : "Quebra-cabeça concluído! Feche o punho para salvar.")
+      : "Monte o quebra-cabeça usando o gesto de pinça.";
   }
 }
 
@@ -1154,7 +1154,7 @@ let latestResult = null;
 function renderLoop() {
   if (appState === "shattering") {
     updateAndDrawShatter();
-    statusText.textContent = "salvando…";
+    statusText.textContent = "Salvando foto…";
     requestAnimationFrame(renderLoop);
     return;
   }
@@ -1187,7 +1187,7 @@ function showLoaderError(message) {
 function resetLoaderUI() {
   loadingOverlay.classList.remove("hidden");
   loaderText.style.color = "";
-  loaderText.textContent = "carregando modelo HandLandmarker…";
+  loaderText.textContent = "Carregando modelo de reconhecimento das mãos…";
   loaderRetry.classList.add("hidden");
   errorBanner.style.display = "none";
 }
@@ -1213,7 +1213,7 @@ async function boot() {
     settled = true;
     clearTimeout(watchdog);
     loadingOverlay.classList.add("hidden");
-    statusText.textContent = "pronto";
+    statusText.textContent = "Pronto";
     requestAnimationFrame(renderLoop);
   } catch (err) {
     settled = true;
@@ -1240,7 +1240,7 @@ if (downloadStripBtn) {
 if (resetAllBtn) {
   resetAllBtn.addEventListener("click", () => {
     const confirmed = window.confirm(
-      "Tem certeza de que deseja apagar toda a tira de fotos e começar de novo?"
+      "Tem certeza de que deseja apagar todas as fotos e começar novamente?"
     );
     if (confirmed) resetEverything();
   });
